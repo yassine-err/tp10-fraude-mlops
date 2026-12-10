@@ -1,0 +1,20 @@
+@'
+# Python
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# Environnement (contient la cle API)
+.env
+
+# React Native / Expo
+node_modules/
+.expo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# VS Code
+.vscode/
+'@ | Set-Content -Encoding ascii .gitignore

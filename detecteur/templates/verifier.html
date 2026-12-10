@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de fraude - Django</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 400px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { background: #092E20; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; width: 100%; }
+        button:hover { background: #1a5b40; }
+        .resultat { margin-top: 20px; padding: 15px; border-radius: 5px; text-align: center; font-weight: bold; }
+        .fraude { background: #ffcccc; color: #cc0000; }
+        .ok { background: #ccffcc; color: #006600; }
+        .erreur { background: #ffebcc; color: #cc6600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Verification (Django + API)</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Verifier via l'API</button>
+        </form>
+
+        {% if erreur %}
+            <div class="resultat erreur">{{ erreur }}</div>
+        {% endif %}
+
+        {% if resultat %}
+            {% if resultat.fraude %}
+                <div class="resultat fraude">
+                    FRAUDE DETECTEE
+            {% else %}
+                <div class="resultat ok">
+                    TRANSACTION SURE
+            {% endif %}
+                    <br>
+                    Probabilite : {{ resultat.probabilite }}
+                    <br>
+                    <small>ID requete : {{ resultat.id_requete }}</small>
+                </div>
+        {% endif %}
+    </div>
+</body>
+</html>

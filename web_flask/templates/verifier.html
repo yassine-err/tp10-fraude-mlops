@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de fraude - Flask</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 400px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { background: #007BFF; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; width: 100%; }
+        button:hover { background: #0056b3; }
+        .resultat { margin-top: 20px; padding: 15px; border-radius: 5px; text-align: center; font-weight: bold; }
+        .fraude { background: #ffcccc; color: #cc0000; }
+        .ok { background: #ccffcc; color: #006600; }
+        .erreur { background: #ffebcc; color: #cc6600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Verification de fraude (Flask)</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label>Montant (MAD) :</label>
+                <input type="number" step="0.01" name="montant" value="{{ valeurs.montant if valeurs else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label>Anciennete (mois) :</label>
+                <input type="number" name="anciennete" value="{{ valeurs.anciennete if valeurs else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label>Frequence 24h :</label>
+                <input type="number" name="freq_24h" value="{{ valeurs.freq_24h if valeurs else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label>Nuit (0 ou 1) :</label>
+                <input type="number" name="nuit" min="0" max="1" value="{{ valeurs.nuit if valeurs else '' }}" required>
+            </div>
+            <button type="submit">Verifier</button>
+        </form>
+
+        {% if erreur %}
+            <div class="resultat erreur">{{ erreur }}</div>
+        {% endif %}
+
+        {% if resultat %}
+            <div class="resultat {{ 'fraude' if resultat.fraude else 'ok' }}">
+                {% if resultat.fraude %}
+                    FRAUDE DETECTEE
+                {% else %}
+                    TRANSACTION SURE
+                {% endif %}
+                <br>
+                Probabilite : {{ resultat.probabilite }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
